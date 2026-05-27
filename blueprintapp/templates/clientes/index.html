@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Listado</h2>
+
+<a href="{{ url_for('clientes.crear') }}" class="btn btn-primary mb-3">Nuevo</a>
+<ul>
+    {% for item in clientes %}
+    <li>Nombre:{{item.nombre}} Telefono: {{ item.telefono }}</li>
+    {% else %}
+    <li>No hay clientes</li>
+    {% endfor %}
+</ul>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Nombre</th>
+        <th>Telefono</th>
+
+        <th>Acciones</th>
+    </tr>
+
+    {% for d in datos %}
+    <tr>
+        <td>{{ d.nombre }}</td>
+        <td>{{ d.telefono }}</td>
+
+        <td>
+            <a href="/clientes/eliminar/{{ d.id }}" class="btn btn-danger">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

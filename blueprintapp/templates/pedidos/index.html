@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Pedidos</h2>
+
+<a href="crear" class="btn btn-primary mb-3">Nuevo Pedido</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Fecha</th>
+        <th>Monto</th>
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th></th>
+    </tr>
+
+    {% for d in datos %}
+    <tr>
+        <td>{{ d.fecha }}</td>
+        <td>{{ d.monto }}</td>
+        <td>{{ d.cliente.nombre }}</td>
+        <td>{{ d.producto.nombre }}</td>
+        <td>
+            <a href="/pedidos/eliminar/{{ d.id }}" class="btn btn-danger">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

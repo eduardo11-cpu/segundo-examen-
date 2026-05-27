@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Listado</h2>
+
+<a href="crear" class="btn btn-primary mb-3">Nuevo</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+
+        <th></th>
+    </tr>
+
+    {% for d in datos %}
+    <tr>
+        <td>{{ d.nombre }}</td>
+        <td>{{ d.precio }}</td>
+        <td>{{ d.stock }}</td>
+
+        <td>
+            <a href="/productos/eliminar/{{ d.id }}" class="btn btn-danger">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

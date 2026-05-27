@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Crear Registro</h2>
+
+<form action="{{ url_for('bp_clientes.crear') }}" method="POST">
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="nombre" placeholder="Nombre" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Telefono</label>
+        <input type="text" name="telefono" placeholder="telefono" class="form-control" required>
+    </div>
+    <input type="submit" value="Enviar">
+    
+</form>
+{% endblock %}
